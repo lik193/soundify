@@ -243,3 +243,5 @@ Using different mics or mic distances to shape tone.
 Applying reverbs or IRs to simulate caves, sewers, forests, etc.
 
 END OF DICTIONARY
+
+Thanks!
