@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUNDIFY — Iterative Sound Design</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <h1>SOUNDIFY</h1>
+                <span class="tagline">Iterative Sound Design</span>
+            </div>
+            <div class="header-controls">
+                <div class="signal-indicator">
+                    <span class="signal-dot"></span>
+                    <span class="signal-text">Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Audio Input Section -->
+            <section class="audio-input-section">
+                <div class="input-container">
+                    <input type="file" id="audioFile" accept="audio/*" hidden>
+                    <button class="upload-btn" onclick="document.getElementById('audioFile').click()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17,8 12,3 7,8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <span>Upload Audio</span>
+                    </button>
+                    <div class="file-name" id="fileName">No file selected</div>
+                </div>
+                
+                <!-- Original Waveform Display -->
+                <div class="waveform-section">
+                    <div class="waveform-label">Original</div>
+                    <div class="waveform-container" id="originalWaveformContainer">
+                        <canvas id="waveformCanvas"></canvas>
+                        <div class="trim-overlay">
+                            <div class="trim-region trim-region-start" id="trimRegionStartOriginal"></div>
+                            <div class="trim-handle trim-handle-start" id="trimHandleStartOriginal">
+                                <div class="trim-handle-bar"></div>
+                            </div>
+                            <div class="trim-handle trim-handle-end" id="trimHandleEndOriginal">
+                                <div class="trim-handle-bar"></div>
+                            </div>
+                            <div class="trim-region trim-region-end" id="trimRegionEndOriginal"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span>
+                            <span id="duration">0:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processed Waveform Display -->
+                <div class="waveform-section">
+                    <div class="waveform-label-row">
+                        <div class="waveform-label">Processed</div>
+                        <button class="render-preview-btn" id="renderPreviewBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            </svg>
+                            <span>Render Preview</span>
+                        </button>
+                    </div>
+                    <div class="waveform-container" id="processedWaveformContainer">
+                        <canvas id="processedWaveformCanvas"></canvas>
+                        <div class="trim-overlay">
+                            <div class="trim-region trim-region-start" id="trimRegionStartProcessed"></div>
+                            <div class="trim-handle trim-handle-start" id="trimHandleStartProcessed">
+                                <div class="trim-handle-bar"></div>
+                            </div>
+                            <div class="trim-handle trim-handle-end" id="trimHandleEndProcessed">
+                                <div class="trim-handle-bar"></div>
+                            </div>
+                            <div class="trim-region trim-region-end" id="trimRegionEndProcessed"></div>
+                        </div>
+                        <div class="waveform-placeholder" id="processedPlaceholder">
+                            Click "Render Preview" to see processed waveform
+                        </div>
+                        <div class="time-display">
+                            <span id="trimStart">0:00</span>
+                            <span id="trimEnd">0:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trim Info -->
+                <div class="trim-info" id="trimInfo">
+                    <span class="trim-info-label">Selection:</span>
+                    <span id="trimDuration">Full duration</span>
+                    <button class="reset-trim-btn" id="resetTrimBtn">Reset Selection</button>
+                </div>
+            </section>
+
+            <!-- Effects Panels -->
+            <section class="effects-section">
+                <div class="effects-header">
+                    <h2>⬡ Effect Modules</h2>
+                    <button class="reset-all-btn" id="resetAllBtn">Reset All</button>
+                </div>
+
+                <div class="effects-grid">
+                    <!-- Distortion Panel -->
+                    <div class="effect-panel" data-effect="distortion">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">◇</span>
+                                <h3>Distortion</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="distortion">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="distortionAmount" data-min="0" data-max="100" data-value="0">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Drive</span>
+                                    <span class="knob-value">0%</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="distortionTone" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Tone</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                            </div>
+                            <div class="select-group">
+                                <label>Type</label>
+                                <select id="distortionType">
+                                    <option value="soft">Soft Clip</option>
+                                    <option value="hard">Hard Clip</option>
+                                    <option value="fuzz">Fuzz</option>
+                                    <option value="overdrive">Overdrive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bitcrusher Panel -->
+                    <div class="effect-panel" data-effect="bitcrusher">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">▣</span>
+                                <h3>Bitcrusher</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="bitcrusher">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="bitDepth" data-min="1" data-max="16" data-value="16">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Bits</span>
+                                    <span class="knob-value">16</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="sampleReduction" data-min="1" data-max="32" data-value="1">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Reduce</span>
+                                    <span class="knob-value">1x</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Panel -->
+                    <div class="effect-panel" data-effect="filter">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">◈</span>
+                                <h3>Filter</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="filter">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="filterFreq" data-min="20" data-max="20000" data-value="1000">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Freq</span>
+                                    <span class="knob-value">1kHz</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="filterResonance" data-min="0" data-max="30" data-value="1">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Res</span>
+                                    <span class="knob-value">1</span>
+                                </div>
+                            </div>
+                            <div class="select-group">
+                                <label>Type</label>
+                                <select id="filterType">
+                                    <option value="lowpass">Low-pass</option>
+                                    <option value="highpass">High-pass</option>
+                                    <option value="bandpass">Band-pass</option>
+                                    <option value="notch">Notch</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delay Panel -->
+                    <div class="effect-panel" data-effect="delay">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">⧫</span>
+                                <h3>Delay</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="delay">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="delayTime" data-min="0" data-max="1000" data-value="250">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Time</span>
+                                    <span class="knob-value">250ms</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="delayFeedback" data-min="0" data-max="95" data-value="30">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Feedback</span>
+                                    <span class="knob-value">30%</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="delayMix" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Mix</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                            </div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="pingPongDelay">
+                                    <span>Ping-Pong</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reverb Panel -->
+                    <div class="effect-panel" data-effect="reverb">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">○</span>
+                                <h3>Reverb</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="reverb">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="reverbDecay" data-min="0.1" data-max="10" data-value="2">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Decay</span>
+                                    <span class="knob-value">2s</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="reverbMix" data-min="0" data-max="100" data-value="30">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Mix</span>
+                                    <span class="knob-value">30%</span>
+                                </div>
+                            </div>
+                            <div class="select-group">
+                                <label>Space</label>
+                                <select id="reverbType">
+                                    <option value="room">Room</option>
+                                    <option value="hall">Hall</option>
+                                    <option value="cathedral">Cathedral</option>
+                                    <option value="plate">Plate</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chorus Panel -->
+                    <div class="effect-panel" data-effect="chorus">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">◎</span>
+                                <h3>Chorus</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="chorus">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="chorusRate" data-min="0.1" data-max="10" data-value="1.5">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Rate</span>
+                                    <span class="knob-value">1.5Hz</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="chorusDepth" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Depth</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="chorusMix" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Mix</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phaser Panel -->
+                    <div class="effect-panel" data-effect="phaser">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">◐</span>
+                                <h3>Phaser</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="phaser">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="phaserRate" data-min="0.1" data-max="8" data-value="0.5">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Rate</span>
+                                    <span class="knob-value">0.5Hz</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="phaserDepth" data-min="0" data-max="100" data-value="70">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Depth</span>
+                                    <span class="knob-value">70%</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="phaserFeedback" data-min="0" data-max="95" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Feedback</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flanger Panel -->
+                    <div class="effect-panel" data-effect="flanger">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">◑</span>
+                                <h3>Flanger</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="flanger">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="flangerRate" data-min="0.1" data-max="10" data-value="0.3">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Rate</span>
+                                    <span class="knob-value">0.3Hz</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="flangerDepth" data-min="0" data-max="100" data-value="80">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Depth</span>
+                                    <span class="knob-value">80%</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="flangerFeedback" data-min="0" data-max="95" data-value="60">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Feedback</span>
+                                    <span class="knob-value">60%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tremolo Panel -->
+                    <div class="effect-panel" data-effect="tremolo">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">≈</span>
+                                <h3>Tremolo</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="tremolo">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="tremoloRate" data-min="0.1" data-max="20" data-value="5">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Rate</span>
+                                    <span class="knob-value">5Hz</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="tremoloDepth" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Depth</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                            </div>
+                            <div class="select-group">
+                                <label>Wave</label>
+                                <select id="tremoloWave">
+                                    <option value="sine">Sine</option>
+                                    <option value="triangle">Triangle</option>
+                                    <option value="square">Square</option>
+                                    <option value="sawtooth">Sawtooth</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ring Modulator Panel -->
+                    <div class="effect-panel" data-effect="ringmod">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">◯</span>
+                                <h3>Ring Mod</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="ringmod">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="ringmodFreq" data-min="20" data-max="2000" data-value="440">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Freq</span>
+                                    <span class="knob-value">440Hz</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="ringmodMix" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Mix</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compressor Panel -->
+                    <div class="effect-panel" data-effect="compressor">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">▬</span>
+                                <h3>Compressor</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="compressor">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="compThreshold" data-min="-60" data-max="0" data-value="-24">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Thresh</span>
+                                    <span class="knob-value">-24dB</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="compRatio" data-min="1" data-max="20" data-value="4">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Ratio</span>
+                                    <span class="knob-value">4:1</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="compAttack" data-min="0" data-max="1000" data-value="10">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Attack</span>
+                                    <span class="knob-value">10ms</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="compRelease" data-min="10" data-max="1000" data-value="250">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Release</span>
+                                    <span class="knob-value">250ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lo-Fi Panel -->
+                    <div class="effect-panel" data-effect="lofi">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">▤</span>
+                                <h3>Lo-Fi</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="lofi">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="lofiAmount" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Amount</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="lofiNoise" data-min="0" data-max="100" data-value="20">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Noise</span>
+                                    <span class="knob-value">20%</span>
+                                </div>
+                            </div>
+                            <div class="select-group">
+                                <label>Style</label>
+                                <select id="lofiStyle">
+                                    <option value="tape">Tape</option>
+                                    <option value="vinyl">Vinyl</option>
+                                    <option value="radio">Radio</option>
+                                    <option value="phone">Telephone</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pitch Shifter Panel -->
+                    <div class="effect-panel" data-effect="pitch">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">↕</span>
+                                <h3>Pitch Shift</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="pitch">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="pitchSemitones" data-min="-24" data-max="24" data-value="0">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Semitones</span>
+                                    <span class="knob-value">0st</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="pitchCents" data-min="-50" data-max="50" data-value="0">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Cents</span>
+                                    <span class="knob-value">0¢</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Note Selector Panel -->
+                    <div class="effect-panel effect-panel-wide" data-effect="noteSelect">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">🎹</span>
+                                <h3>Note Selector</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="noteSelect">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <p class="effect-description" style="margin-bottom: 0.75rem;">Tune your sound to a specific musical note</p>
+                            
+                            <!-- Octave Selector -->
+                            <div class="octave-selector">
+                                <span class="octave-label">Octave:</span>
+                                <div class="octave-buttons">
+                                    <button class="octave-btn" data-octave="-2">-2</button>
+                                    <button class="octave-btn" data-octave="-1">-1</button>
+                                    <button class="octave-btn active" data-octave="0">0</button>
+                                    <button class="octave-btn" data-octave="1">+1</button>
+                                    <button class="octave-btn" data-octave="2">+2</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Piano Keys -->
+                            <div class="piano-container">
+                                <div class="piano-keys">
+                                    <!-- White keys -->
+                                    <button class="piano-key white-key" data-note="C" data-semitone="0">
+                                        <span class="key-label">C</span>
+                                    </button>
+                                    <button class="piano-key white-key" data-note="D" data-semitone="2">
+                                        <span class="key-label">D</span>
+                                    </button>
+                                    <button class="piano-key white-key" data-note="E" data-semitone="4">
+                                        <span class="key-label">E</span>
+                                    </button>
+                                    <button class="piano-key white-key" data-note="F" data-semitone="5">
+                                        <span class="key-label">F</span>
+                                    </button>
+                                    <button class="piano-key white-key" data-note="G" data-semitone="7">
+                                        <span class="key-label">G</span>
+                                    </button>
+                                    <button class="piano-key white-key" data-note="A" data-semitone="9">
+                                        <span class="key-label">A</span>
+                                    </button>
+                                    <button class="piano-key white-key" data-note="B" data-semitone="11">
+                                        <span class="key-label">B</span>
+                                    </button>
+                                    
+                                    <!-- Black keys (positioned absolutely) -->
+                                    <button class="piano-key black-key" data-note="C#" data-semitone="1" style="left: calc(14.28% - 12px);">
+                                        <span class="key-label">C#</span>
+                                    </button>
+                                    <button class="piano-key black-key" data-note="D#" data-semitone="3" style="left: calc(28.56% - 12px);">
+                                        <span class="key-label">D#</span>
+                                    </button>
+                                    <button class="piano-key black-key" data-note="F#" data-semitone="6" style="left: calc(57.12% - 12px);">
+                                        <span class="key-label">F#</span>
+                                    </button>
+                                    <button class="piano-key black-key" data-note="G#" data-semitone="8" style="left: calc(71.4% - 12px);">
+                                        <span class="key-label">G#</span>
+                                    </button>
+                                    <button class="piano-key black-key" data-note="A#" data-semitone="10" style="left: calc(85.68% - 12px);">
+                                        <span class="key-label">A#</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Current Note Display -->
+                            <div class="note-display">
+                                <span class="note-display-label">Selected:</span>
+                                <span class="note-display-value" id="selectedNoteDisplay">C0</span>
+                                <span class="note-display-shift" id="noteShiftDisplay">(+0 semitones)</span>
+                            </div>
+                            
+                            <!-- Preserve Length Option -->
+                            <div class="preserve-length-section">
+                                <label class="checkbox-label preserve-length-toggle">
+                                    <input type="checkbox" id="preserveLength" checked>
+                                    <span>Preserve Original Length</span>
+                                </label>
+                                <p class="preserve-length-info">Uses granular processing to maintain duration while changing pitch</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Granular Panel -->
+                    <div class="effect-panel" data-effect="granular">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">∷</span>
+                                <h3>Granular</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="granular">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="grainSize" data-min="10" data-max="500" data-value="100">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Size</span>
+                                    <span class="knob-value">100ms</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="grainDensity" data-min="1" data-max="50" data-value="10">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Density</span>
+                                    <span class="knob-value">10</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="grainScatter" data-min="0" data-max="100" data-value="30">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Scatter</span>
+                                    <span class="knob-value">30%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reverse Panel -->
+                    <div class="effect-panel" data-effect="reverse">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">⟲</span>
+                                <h3>Reverse</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="reverse">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <p class="effect-description">Plays audio in reverse for psychedelic or ghostly effects</p>
+                        </div>
+                    </div>
+
+                    <!-- Stereo Width Panel -->
+                    <div class="effect-panel" data-effect="stereo">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">↔</span>
+                                <h3>Stereo Width</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="stereo">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="stereoWidth" data-min="0" data-max="200" data-value="100">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Width</span>
+                                    <span class="knob-value">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EQ Panel - Large/Interactive -->
+                    <div class="effect-panel effect-panel-wide" data-effect="eq">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">▁▃▅▇</span>
+                                <h3>Parametric EQ</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="eq">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="eq-visualizer">
+                                <canvas id="eqCanvas"></canvas>
+                            </div>
+                            <div class="eq-bands">
+                                <div class="eq-band">
+                                    <input type="range" class="eq-slider" id="eqSubBass" min="-40" max="40" value="0" orient="vertical" data-freq="sub">
+                                    <span class="eq-freq">SUB</span>
+                                    <span class="eq-db" id="eqSubBassVal">0dB</span>
+                                </div>
+                                <div class="eq-band">
+                                    <input type="range" class="eq-slider" id="eqBass" min="-40" max="40" value="0" orient="vertical" data-freq="bass">
+                                    <span class="eq-freq">BASS</span>
+                                    <span class="eq-db" id="eqBassVal">0dB</span>
+                                </div>
+                                <div class="eq-band">
+                                    <input type="range" class="eq-slider" id="eqLowMid" min="-40" max="40" value="0" orient="vertical" data-freq="lowmid">
+                                    <span class="eq-freq">LOW MID</span>
+                                    <span class="eq-db" id="eqLowMidVal">0dB</span>
+                                </div>
+                                <div class="eq-band">
+                                    <input type="range" class="eq-slider" id="eqMid" min="-40" max="40" value="0" orient="vertical" data-freq="mid">
+                                    <span class="eq-freq">MID</span>
+                                    <span class="eq-db" id="eqMidVal">0dB</span>
+                                </div>
+                                <div class="eq-band">
+                                    <input type="range" class="eq-slider" id="eqHighMid" min="-40" max="40" value="0" orient="vertical" data-freq="highmid">
+                                    <span class="eq-freq">HI MID</span>
+                                    <span class="eq-db" id="eqHighMidVal">0dB</span>
+                                </div>
+                                <div class="eq-band">
+                                    <input type="range" class="eq-slider" id="eqTreble" min="-40" max="40" value="0" orient="vertical" data-freq="treble">
+                                    <span class="eq-freq">TREBLE</span>
+                                    <span class="eq-db" id="eqTrebleVal">0dB</span>
+                                </div>
+                                <div class="eq-band">
+                                    <input type="range" class="eq-slider" id="eqAir" min="-40" max="40" value="0" orient="vertical" data-freq="air">
+                                    <span class="eq-freq">AIR</span>
+                                    <span class="eq-db" id="eqAirVal">0dB</span>
+                                </div>
+                            </div>
+                            <div class="eq-presets">
+                                <button class="eq-preset-btn" data-preset="flat">Flat</button>
+                                <button class="eq-preset-btn" data-preset="bassBoost">Bass Boost</button>
+                                <button class="eq-preset-btn" data-preset="bouncy">Bouncy</button>
+                                <button class="eq-preset-btn" data-preset="bright">Bright</button>
+                                <button class="eq-preset-btn" data-preset="warm">Warm</button>
+                                <button class="eq-preset-btn" data-preset="scooped">Scooped</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bass Enhancer Panel -->
+                    <div class="effect-panel" data-effect="bassEnhancer">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">🔊</span>
+                                <h3>Bass Enhancer</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="bassEnhancer">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="knob-group">
+                                <div class="knob-container">
+                                    <div class="knob" data-param="bassAmount" data-min="0" data-max="100" data-value="50">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Amount</span>
+                                    <span class="knob-value">50%</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="bassFreq" data-min="30" data-max="200" data-value="80">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Freq</span>
+                                    <span class="knob-value">80Hz</span>
+                                </div>
+                                <div class="knob-container">
+                                    <div class="knob" data-param="subHarmonic" data-min="0" data-max="100" data-value="30">
+                                        <div class="knob-inner">
+                                            <div class="knob-indicator"></div>
+                                        </div>
+                                    </div>
+                                    <span class="knob-label">Sub</span>
+                                    <span class="knob-value">30%</span>
+                                </div>
+                            </div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="bassPunch">
+                                    <span>Punch Mode</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Percussion Shaper Panel -->
+                    <div class="effect-panel effect-panel-wide" data-effect="percussion">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">🥁</span>
+                                <h3>Percussion Shaper</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="percussion">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <p class="effect-description" style="margin-bottom: 1rem;">Reshape your sound's envelope & tone into drum-like percussion</p>
+                            
+                            <div class="percussion-presets">
+                                <button class="percussion-preset-btn" data-preset="kick">
+                                    <span class="preset-icon">◉</span>
+                                    <span>Kick</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="snare">
+                                    <span class="preset-icon">◎</span>
+                                    <span>Snare</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="tom">
+                                    <span class="preset-icon">●</span>
+                                    <span>Tom</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="hihat">
+                                    <span class="preset-icon">◇</span>
+                                    <span>Hi-Hat</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="clap">
+                                    <span class="preset-icon">👏</span>
+                                    <span>Clap</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="rimshot">
+                                    <span class="preset-icon">◈</span>
+                                    <span>Rimshot</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="timpani">
+                                    <span class="preset-icon">⬤</span>
+                                    <span>Timpani</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="bongo">
+                                    <span class="preset-icon">○</span>
+                                    <span>Bongo</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="conga">
+                                    <span class="preset-icon">◐</span>
+                                    <span>Conga</span>
+                                </button>
+                                <button class="percussion-preset-btn" data-preset="shaker">
+                                    <span class="preset-icon">∿</span>
+                                    <span>Shaker</span>
+                                </button>
+                            </div>
+                            
+                            <div class="percussion-controls">
+                                <div class="knob-group">
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="percAttack" data-min="0" data-max="100" data-value="80">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Attack</span>
+                                        <span class="knob-value">80%</span>
+                                    </div>
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="percDecay" data-min="1" data-max="500" data-value="100">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Decay</span>
+                                        <span class="knob-value">100ms</span>
+                                    </div>
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="percPunch" data-min="0" data-max="100" data-value="60">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Punch</span>
+                                        <span class="knob-value">60%</span>
+                                    </div>
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="percTone" data-min="0" data-max="100" data-value="50">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Tone</span>
+                                        <span class="knob-value">50%</span>
+                                    </div>
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="percNoise" data-min="0" data-max="100" data-value="0">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Metallic</span>
+                                        <span class="knob-value">0%</span>
+                                    </div>
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="percPitch" data-min="-24" data-max="24" data-value="0">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Pitch</span>
+                                        <span class="knob-value">0st</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-group" style="margin-top: 1rem;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="percPitchEnv">
+                                    <span>Pitch Envelope</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="percSaturate">
+                                    <span>Saturate</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Stretch Panel -->
+                    <div class="effect-panel effect-panel-wide" data-effect="timeStretch">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <span class="panel-icon">⟷</span>
+                                <h3>Time Stretch</h3>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="effect-toggle" data-effect="timeStretch">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="panel-content">
+                            <div class="stretch-container">
+                                <div class="stretch-display">
+                                    <span class="stretch-value" id="stretchValue">1.00x</span>
+                                    <span class="stretch-duration" id="stretchDuration">Original: 0:00 → New: 0:00</span>
+                                </div>
+                                <input type="range" class="stretch-slider" id="stretchSlider" min="0.25" max="4" step="0.01" value="1">
+                                <div class="stretch-marks">
+                                    <span>0.25x</span>
+                                    <span>0.5x</span>
+                                    <span>1x</span>
+                                    <span>2x</span>
+                                    <span>4x</span>
+                                </div>
+                            </div>
+                            <div class="stretch-options">
+                                <div class="knob-group">
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="stretchGrainSize" data-min="20" data-max="200" data-value="60">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Grain</span>
+                                        <span class="knob-value">60ms</span>
+                                    </div>
+                                    <div class="knob-container">
+                                        <div class="knob" data-param="stretchSmooth" data-min="0" data-max="100" data-value="70">
+                                            <div class="knob-inner">
+                                                <div class="knob-indicator"></div>
+                                            </div>
+                                        </div>
+                                        <span class="knob-label">Smooth</span>
+                                        <span class="knob-value">70%</span>
+                                    </div>
+                                </div>
+                                <div class="stretch-modes">
+                                    <button class="stretch-mode-btn active" data-mode="normal">Normal</button>
+                                    <button class="stretch-mode-btn" data-mode="synth">Synth Pad</button>
+                                    <button class="stretch-mode-btn" data-mode="drone">Drone</button>
+                                    <button class="stretch-mode-btn" data-mode="glitch">Glitch</button>
+                                </div>
+                            </div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="preservePitch" checked>
+                                    <span>Preserve Pitch</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="loopStretch">
+                                    <span>Infinite Loop</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Playback Controls Section -->
+        <footer class="playback-section">
+            <div class="playback-container">
+                <!-- Transport Controls -->
+                <div class="transport-controls">
+                    <button class="transport-btn" id="stopBtn" title="Stop">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12"/>
+                        </svg>
+                    </button>
+                    <button class="transport-btn play-btn" id="playBtn" title="Play">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="play-icon">
+                            <polygon points="5,3 19,12 5,21"/>
+                        </svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="pause-icon" style="display:none;">
+                            <rect x="6" y="4" width="4" height="16"/>
+                            <rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                    </button>
+                    <button class="transport-btn" id="loopBtn" title="Loop">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="17,1 21,5 17,9"/>
+                            <path d="M3,11V9a4,4,0,0,1,4-4h14"/>
+                            <polyline points="7,23 3,19 7,15"/>
+                            <path d="M21,13v2a4,4,0,0,1-4,4H3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Volume Control -->
+                <div class="volume-control">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/>
+                        <path d="M15.54,8.46a5,5,0,0,1,0,7.07"/>
+                        <path d="M19.07,4.93a10,10,0,0,1,0,14.14"/>
+                    </svg>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                    <span id="volumeValue">80%</span>
+                </div>
+
+                <!-- Save Controls -->
+                <div class="save-controls">
+                    <select id="exportFormat">
+                        <option value="wav">WAV</option>
+                        <option value="mp3">MP3</option>
+                    </select>
+                    <button class="save-btn" id="saveBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>Save to Downloads</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Processing Indicator -->
+            <div class="processing-indicator" id="processingIndicator">
+                <div class="processing-spinner"></div>
+                <span>Processing audio...</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

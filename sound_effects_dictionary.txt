@@ -1,0 +1,245 @@
+
+COMPREHENSIVE DICTIONARY OF SOUND EDITS
+--------------------------------------
+
+1. OVERDRIVE
+A mild form of distortion caused by pushing audio into saturation, adding warmth and grit.
+
+2. DISTORTION
+Clips peaks of audio to create aggressive, harmonically rich texture.
+
+3. FUZZ
+Extreme distortion with a “broken” or “velcro” sound, heavily compressing the signal.
+
+4. SATURATION
+Analog-style harmonic enhancement that warms and thickens audio.
+
+5. TAPE SATURATION
+Adds compression, warmth, hiss, and character associated with analog tape.
+
+6. TUBE SATURATION
+Adds even‑order harmonics for warm, smooth coloration.
+
+7. BITCRUSHING
+Reduces bit depth to create crunchy, pixelated digital artifacts.
+
+8. SAMPLE RATE REDUCTION
+Lowers sampling frequency to produce aliasing and robotic tones.
+
+9. WAVESHAPING
+Applies mathematical curves to distort sound in unique ways.
+
+10. CLIPPING (SOFT / HARD)
+Limits waveform peaks; hard clipping sounds harsh, soft clipping sounds rounder.
+
+11. COMPRESSION
+Reduces dynamic range to make audio tighter, punchier, and more controlled.
+
+12. MULTIBAND COMPRESSION
+Applies compression separately to frequency bands for precision shaping.
+
+13. LIMITING
+Extreme compression that prevents peaks and maximizes loudness.
+
+14. EXPANSION
+Increases dynamic range by quieting softer sounds.
+
+15. GATING
+Cuts audio below a threshold; useful for rhythmic chopping or noise removal.
+
+16. SIDECHAIN COMPRESSION
+Volume ducks based on another signal (e.g., EDM "pump").
+
+17. EQ BOOSTING
+Boosting frequency bands to emphasize brightness, warmth, bass, etc.
+
+18. EQ CUTTING
+Removing specific frequencies to shape tone or remove muddiness.
+
+19. FILTERING (LOW-PASS / HIGH-PASS / BAND-PASS)
+Isolates or removes frequency ranges.
+
+20. RESONANT FILTERING
+Adds a sharp peak at the cutoff frequency for a “whistling” effect.
+
+21. AUTO-FILTER
+Filter cutoff moves rhythmically or according to envelope/LFO modulation.
+
+22. PHASING
+Creates whooshing motion by shifting phase of frequencies.
+
+23. FLANGING
+Combines audio with a modulated delay for metallic “jet-plane” sweeps.
+
+24. CHORUS
+Adds slightly delayed and detuned copies to widen and thicken sound.
+
+25. TREMOLO
+Rhythmic volume modulation.
+
+26. VIBRATO
+Rhythmic pitch modulation.
+
+27. WOW & FLUTTER
+Tape-style irregular pitch/warble effects.
+
+28. PITCH SHIFTING
+Raises or lowers pitch without changing speed.
+
+29. FORMANT SHIFTING
+Changes vocal “shape” without affecting pitch.
+
+30. FREQUENCY SHIFTING
+Moves all frequencies linearly, producing disorienting tones.
+
+31. RING MODULATION
+Multiplies audio with a carrier frequency for metallic robot sounds.
+
+32. FM (FREQUENCY MODULATION)
+Uses one signal to modulate another’s frequency for dynamic timbres.
+
+33. AM (AMPLITUDE MODULATION)
+Uses one signal to modulate another’s amplitude for tremolo-like textures.
+
+34. VOCODING
+Applies speech onto harmonic content to produce robotic voices.
+
+35. AUTO-TUNE
+Pitch correction ranging from subtle tuning to robotic tuning effect.
+
+36. TIME STRETCHING
+Lengthens audio without altering pitch; creates artifacts when extreme.
+
+37. TIME COMPRESSION
+Shortens audio duration without raising pitch.
+
+38. GRANULAR PROCESSING
+Breaks audio into grains for stretching, scattering, or pitch manipulation.
+
+39. GRANULAR SYNTHESIS
+Reconstructs audio grains into new textures, pads, or glitches.
+
+40. STUTTER / REPEAT
+Rapidly repeats micro-slices for glitch-like bursts.
+
+41. GLITCHING
+Intentionally introduces digital errors, artifacts, or randomness.
+
+42. BUFFER FREEZING
+Holds a tiny slice of audio as a looping texture.
+
+43. REVERSE AUDIO
+Plays sound backward for psychedelic or ghostly tone.
+
+44. DELAY
+Echo effect with adjustable feedback and timing.
+
+45. PING-PONG DELAY
+Alternates echoes left and right for stereo movement.
+
+46. TAPE DELAY
+Analog-style delay with saturation and wobble.
+
+47. GRANULAR DELAY
+Delay made of grains that can be pitched, reversed, or scattered.
+
+48. REVERB
+Simulates space and reflections; adds depth and ambience.
+
+49. GATED REVERB
+Reverb tail is abruptly cut off, producing punchy 80s-style sound.
+
+50. SHIMMER REVERB
+Adds pitch-shifted harmonics (often +12 semitones) into the reverb tail.
+
+51. CONVOLUTION REVERB
+Applies acoustic signatures of real or imaginary spaces to audio.
+
+52. IMPULSE RESPONSE PROCESSING
+Makes audio sound like it's coming from objects, rooms, or surfaces.
+
+53. SPECTRAL FILTERING
+Separates sound into frequency bins for surgical manipulation.
+
+54. SPECTRAL WARPING
+Twists frequency bins to create surreal, alien textures.
+
+55. SPECTRAL FREEZE
+Holds a spectral snapshot, turning sound into a static harmonic cloud.
+
+56. DOPPLER EFFECT
+Simulates movement of sound relative to the listener.
+
+57. MICROSHIFTER / HARMONIC DOUBLING
+Adds very small pitch shifts to create width without chorus artifacts.
+
+58. RESAMPLING
+Playback at different speeds for pitch/speed changes.
+
+59. LO-FI PROCESSING
+Adds noise, crackles, filters, and imperfections.
+
+60. UNDERWATER EFFECT
+Low-pass filtering + compression for submerged feel.
+
+61. TELEPHONE EFFECT
+High-pass filtering + narrow EQ band for vintage communication sound.
+
+62. VINYL / TAPE NOISE ADDITION
+Adds character via hiss, crackle, wobble, and mechanical noise.
+
+63. SCREAMING FILTER DISTORTION
+Extremely resonant filtering pushed to distortion.
+
+64. MULTIBAND DISTORTION
+Different distortion types applied across frequency bands.
+
+65. TRANSIENT SHAPING
+Emphasizes or softens attack portions of sound.
+
+66. ENVELOPE SHAPING
+Modifies shape of amplitude envelope (attack, decay, sustain, release).
+
+67. SPATIAL WIDENING
+Stereo enhancements to make audio feel wider.
+
+68. MONO FOLDING
+Forces audio into mono, often used creatively for contrast.
+
+69. HARMONIC EXCITER
+Adds upper harmonics for brightness and clarity.
+
+70. SUB-HARMONIC SYNTH
+Generates low-end harmonics to thicken bass.
+
+71. PARALLEL PROCESSING
+Blends dry signal with heavily processed version.
+
+72. MID-SIDE PROCESSING
+Edits center and side channels independently for sculpting space.
+
+73. PHYSICAL MODELING EFFECTS
+Simulates resonators or objects (e.g., strings, plates, tubes).
+
+74. VOCAL DOUBLING
+Layering variations of a vocal to thicken presence.
+
+75. AUTOMATION-BASED EFFECTS
+Dynamic movement applied through volume, pan, filters, etc.
+
+76. LFO MODULATION
+Low-frequency oscillators modulating any parameter for movement.
+
+77. RANDOM MODULATION
+Adds unpredictable fluctuations to create organic behavior.
+
+78. REAMPING
+Sending audio out to physical amplifiers or objects for unique coloration.
+
+79. MICROPHONE COLORATION
+Using different mics or mic distances to shape tone.
+
+80. ENVIRONMENTAL PROCESSING
+Applying reverbs or IRs to simulate caves, sewers, forests, etc.
+
+END OF DICTIONARY
